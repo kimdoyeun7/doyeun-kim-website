@@ -55,7 +55,7 @@
     return div;
   }
   async function load(name) {
-    const response = await fetch(`data/${name}.json`,{cache:'no-cache'});
+    const response = await fetch(`data/${name}.json`);
     if(!response.ok) throw Error(`data/${name}.json (${response.status})`);
     const data = await response.json();
     if(!Array.isArray(data)) throw Error(`${name}.json의 최상위 데이터는 배열이어야 합니다.`);
@@ -171,14 +171,23 @@ setView('grid');
 chooseYear('All');
 
 
-      works.forEach(w=>{
+      works.forEach((w,index)=>{
         const article=make('article','work-card');
 
 article.dataset.year = String(w.year ?? '').trim();
 
         const a=make('a','work-link'); a.href=link('artwork',w);a.setAttribute('aria-label',`${w.title} — open artwork page`);
-        attach(a,frame(w.image,`${w.title} (${w.year}) by Doyeun Kim`),caption(w.title,w.year,'work-caption'));
-        attach(article,a);grid.appendChild(article);
+       attach(
+        a,
+        frame(
+          w.image,
+          `${w.title} (${w.year}) by Doyeun Kim`,
+          '',
+          index < 2
+        ),
+        caption(w.title, w.year, 'work-caption')
+      );
+       attach(article,a);grid.appendChild(article);
       });
     }catch(e){message(grid,loadError(e));}
   }
@@ -203,7 +212,8 @@ article.dataset.year = String(w.year ?? '').trim();
     if(!photos.length)return;
     const section=make('section','cms-gallery-section');const head=make('h2','',title);const list=make('div','cms-gallery-list');
     photos.forEach((src,i)=>{
-      const fig=make('figure','cms-gallery-figure');const img=make('img');img.src=src;img.alt=`${label} ${i+1}`;img.loading='lazy';
+      const fig=make('figure','cms-gallery-figure');const img=make('img');img.src=src;img.alt=`${label} ${i+1}`;img.loading = i < 2 ? 'eager' : 'lazy';
+
       // Omit missing optional photos instead of leaving blank gaps.
       img.addEventListener('error',()=>fig.remove());
       attach(fig,img);list.appendChild(fig);
