@@ -1777,4 +1777,45 @@ body[data-page="contact"] .contact-minimal-heading .page-title {
   transform: none !important;
 }
 
+/* CV — Artist profile information */
+
+body[data-page="about"] .about-profile-info {
+  margin-top: 24px;
+  letter-spacing: 0;
+}
+
+body[data-page="about"] .about-profile-info p {
+  margin: 0;
+}
+
+body[data-page="about"] .about-profile-name-ko {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+body[data-page="about"] .about-profile-name-en {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+body[data-page="about"] .about-profile-bio {
+  margin-top: 18px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  body[data-page="about"] .about-profile-info {
+    margin-top: 20px;
+  }
+
+  body[data-page="about"] .about-profile-name-ko {
+    font-size: 19px;
+  }
+}
+
 
