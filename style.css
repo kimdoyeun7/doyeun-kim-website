@@ -1818,4 +1818,14 @@ body[data-page="about"] .about-profile-bio {
   }
 }
 
+/* IMAGE LOADING — Improve display */
+
+.art-frame img {
+  opacity: 1;
+}
+
+.art-frame .placeholder-path {
+  display: none;
+}
+
 
