@@ -157,20 +157,6 @@
     "home_position": "archive"
   },
   {
-    "id": "uncover",
-    "title": "Uncover",
-    "year": 2026,
-    "year_display": "2026",
-    "material": "Mixed media on canvas (jangji, acrylic, beeswax)",
-    "size": "25.8 x 17.9 cm",
-    "image": "images/Uncover.jpg",
-    "process_images": [
-      "images/왁스_과정1.jpg",
-      "images/과정2.jpg"
-    ],
-    "home_position": "archive"
-  },
-  {
     "id": "state",
     "title": "근접상태 (State of Proximity)",
     "year": 2026,
@@ -201,6 +187,20 @@
     "material": "Acrylic on Jangji mounted on canvas",
     "size": "14 × 22.7 cm",
     "image": "images/장지 1호_2 복사.jpg",
+    "home_position": "archive"
+  },
+  {
+    "id": "uncover",
+    "title": "Uncover",
+    "year": 2026,
+    "year_display": "2026",
+    "material": "Mixed media on canvas (jangji, acrylic, beeswax)",
+    "size": "25.8 x 17.9 cm",
+    "image": "images/Uncover.jpg",
+    "process_images": [
+      "images/왁스_과정1.jpg",
+      "images/과정2.jpg"
+    ],
     "home_position": "archive"
   },
   {
