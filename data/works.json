@@ -204,6 +204,16 @@
     "home_position": "archive"
   },
   {
+    "id": "patch",
+    "title": "Patch",
+    "year": 2026,
+    "year_display": "2026",
+    "material": "Mixed media on unstretched canvas (segmented image transfer, acrylic",
+    "size": "90.9 × 72.7 cm",
+    "image": "images/(웹사이트)Patch(보정).jpg",
+    "home_position": "archive"
+  },
+  {
     "id": "place",
     "title": "그 사이의 어떤 장소 (A Place Between)",
     "year": 2026,
@@ -214,16 +224,6 @@
     "detail_images": [
       "images/정방향 미니_왁스_측면 복사.jpg"
     ],
-    "home_position": "archive"
-  },
-  {
-    "id": "patch",
-    "title": "Patch",
-    "year": 2026,
-    "year_display": "2026",
-    "material": "Mixed media on unstretched canvas (segmented image transfer, acrylic",
-    "size": "90.9 × 72.7 cm",
-    "image": "images/(웹사이트)Patch(보정).jpg",
     "home_position": "archive"
   },
   {
