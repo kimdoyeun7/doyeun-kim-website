@@ -214,6 +214,19 @@
     "home_position": "archive"
   },
   {
+    "id": "place",
+    "title": "그 사이의 어떤 장소 (A Place Between)",
+    "year": 2026,
+    "year_display": "2026",
+    "material": "Mixed media on canvas (jangji, acrylic, beeswax)",
+    "size": "10 × 10 × 5 cm",
+    "image": "images/정방향 미니_왁스(그림자) 복사.jpg",
+    "detail_images": [
+      "images/정방향 미니_왁스_측면 복사.jpg"
+    ],
+    "home_position": "archive"
+  },
+  {
     "id": "accidental",
     "title": "Accidental Layer",
     "year": 2025,
