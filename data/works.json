@@ -157,6 +157,20 @@
     "home_position": "archive"
   },
   {
+    "id": "uncover",
+    "title": "Uncover",
+    "year": 2026,
+    "year_display": "2026",
+    "material": "Mixed media on canvas (jangji, acrylic, beeswax)",
+    "size": "25.8 x 17.9 cm",
+    "image": "images/Uncover.jpg",
+    "process_images": [
+      "images/왁스_과정1.jpg",
+      "images/과정2.jpg"
+    ],
+    "home_position": "archive"
+  },
+  {
     "id": "state",
     "title": "근접상태 (State of Proximity)",
     "year": 2026,
@@ -295,20 +309,6 @@
     "material": "Mixed media on linen (segmented image transfer, acrylic)",
     "size": "18 × 14cm",
     "image": "images/0F_2 복사.jpg",
-    "home_position": "archive"
-  },
-  {
-    "id": "uncover",
-    "title": "Uncover",
-    "year": 2026,
-    "year_display": "2026",
-    "material": "Mixed media on canvas (jangji, acrylic, beeswax)",
-    "size": "25.8 x 17.9 cm",
-    "image": "images/Uncover.jpg",
-    "process_images": [
-      "images/왁스_과정1.jpg",
-      "images/과정2.jpg"
-    ],
     "home_position": "archive"
   }
 ]
