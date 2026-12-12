@@ -1829,3 +1829,22 @@ body[data-page="about"] .about-profile-bio {
 }
 
 
+/* CONTACT — Subtle link indication */
+
+body[data-page="contact"] .contact-minimal-row a {
+  text-decoration: underline;
+  text-decoration-color: rgba(94, 141, 164, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+  transition: color 0.2s ease,
+              text-decoration-color 0.2s ease;
+}
+
+/* Hover and keyboard focus */
+body[data-page="contact"] .contact-minimal-row a:hover,
+body[data-page="contact"] .contact-minimal-row a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
