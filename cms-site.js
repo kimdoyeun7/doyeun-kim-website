@@ -329,13 +329,19 @@ article.dataset.presentation = w.presentation === 'series' ? 'series' : 'single'
       attach(info,h,facts);target.appendChild(info);
       /* Series artwork gallery */
       if (item.presentation === 'series') {
-        imageGallery(
-          target,
-          'Series',
-          galleryItems(item.series_images),
-          `${item.title} — work`
-        );
+        target.dataset.presentation = 'series';
+        const seriesPhotos = galleryItems(item.series_images);
+        if (seriesPhotos.length) {
+          imageGallery(
+            target,
+            'Series',
+            seriesPhotos,
+            `${item.title} — work`
+          );
+          target.lastElementChild.classList.add('cms-series-gallery');
+        }
       }
+
       imageGallery(target,'Details',galleryItems(item.detail_images),`${item.title} — detail view`);
       imageGallery(target,'Process',galleryItems(item.process_images),`${item.title} — process photograph`);
       bottomNav(target,list,i,'artwork','Works');

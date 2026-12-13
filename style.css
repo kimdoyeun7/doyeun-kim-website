@@ -1848,3 +1848,251 @@ body[data-page="contact"] .contact-minimal-row a:focus-visible {
   text-decoration-color: var(--accent);
 }
 
+
+/* ============================================================
+   WORKS — ARTWORK ARCHIVE
+   Paintings / Works on Paper / Series
+   ============================================================ */
+
+/* Artwork type navigation */
+
+body[data-page="works"] .works-type-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(20px, 3vw, 42px);
+  margin-top: 38px;
+}
+
+body[data-page="works"] .works-type-button {
+  appearance: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 0 6px;
+  color: #888;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  transition: color .2s ease,
+              border-color .2s ease;
+}
+
+body[data-page="works"] .works-type-button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+body[data-page="works"] .works-type-button:hover {
+  color: var(--accent);
+}
+
+
+/* Secondary controls — Year / Grid / List */
+
+body[data-page="works"] .works-controls {
+  margin-top: 24px;
+  gap: 18px;
+}
+
+body[data-page="works"] .works-year-filter {
+  gap: 20px;
+}
+
+body[data-page="works"] .works-view-switch {
+  gap: 16px;
+}
+
+body[data-page="works"] .works-controls button {
+  appearance: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 5px 0;
+  background: transparent;
+  color: #888;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+body[data-page="works"] .works-controls button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: transparent;
+  border-bottom-color: var(--ink);
+}
+
+body[data-page="works"] .works-controls button:hover {
+  color: var(--accent);
+}
+
+
+/* Works heading spacing */
+
+body[data-page="works"] .works-heading {
+  padding-bottom: clamp(40px, 5vw, 76px);
+}
+
+
+/* Filtered artwork visibility */
+
+body[data-page="works"] .work-card[hidden] {
+  display: none !important;
+}
+
+
+/* Works on Paper — quieter image scale */
+
+body[data-page="works"] #works-grid.is-grid-view
+.work-card[data-work-type="paper"][data-presentation="series"]
+.art-frame img {
+  max-width: 78% !important;
+  max-height: 78% !important;
+  object-fit: contain !important;
+}
+
+
+/* Series — List view */
+
+body[data-page="works"] #works-grid:not(.is-grid-view)
+.work-card[data-work-type="paper"][data-presentation="series"]
+.work-link {
+  max-width: 780px;
+}
+
+
+/* Series detail — representative artwork */
+
+body[data-page="work-detail"]
+#work-detail[data-presentation="series"]
+.detail-main-image {
+  max-width: 760px;
+}
+
+body[data-page="work-detail"]
+#work-detail[data-presentation="series"]
+.detail-art-frame img {
+  max-height: 65svh;
+}
+
+
+/* Series gallery — editorial archive */
+
+body[data-page="work-detail"] .cms-series-gallery {
+  max-width: 1280px;
+  margin-inline: auto;
+  border-top: none;
+  padding-top: 0;
+}
+
+body[data-page="work-detail"] .cms-series-gallery h2 {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 48px;
+}
+
+body[data-page="work-detail"]
+.cms-series-gallery .cms-gallery-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(48px, 7vw, 110px);
+  row-gap: clamp(70px, 9vw, 140px);
+  align-items: center;
+}
+
+body[data-page="work-detail"]
+.cms-series-gallery .cms-gallery-figure {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+body[data-page="work-detail"]
+.cms-series-gallery .cms-gallery-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+
+/* Subtle variation in the series image rhythm */
+
+body[data-page="work-detail"]
+.cms-series-gallery .cms-gallery-figure:nth-child(4n + 2),
+body[data-page="work-detail"]
+.cms-series-gallery .cms-gallery-figure:nth-child(4n + 3) {
+  max-width: 360px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  body[data-page="works"] .works-type-filter {
+    margin-top: 28px;
+    gap: 22px;
+  }
+
+  body[data-page="works"] .works-type-button {
+    font-size: 13px;
+  }
+
+  body[data-page="works"] .works-controls {
+    margin-top: 18px;
+    gap: 12px;
+  }
+
+  body[data-page="works"] .works-year-filter {
+    gap: 14px;
+  }
+
+  body[data-page="works"] .works-view-switch {
+    gap: 12px;
+  }
+
+  body[data-page="works"] .works-controls button {
+    font-size: 11px;
+  }
+
+  body[data-page="works"] .works-heading {
+    padding-bottom: 36px;
+  }
+
+  body[data-page="works"] #works-grid.is-grid-view
+  .work-card[data-work-type="paper"][data-presentation="series"]
+  .art-frame img {
+    max-width: 86% !important;
+    max-height: 86% !important;
+  }
+
+  body[data-page="work-detail"]
+  .cms-series-gallery .cms-gallery-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    row-gap: 40px;
+  }
+
+  body[data-page="work-detail"]
+  .cms-series-gallery .cms-gallery-figure {
+    max-width: 100%;
+  }
+
+  body[data-page="work-detail"]
+  .cms-series-gallery .cms-gallery-figure img {
+    max-height: none;
+  }
+
+  body[data-page="work-detail"]
+  .cms-series-gallery h2 {
+    margin-bottom: 28px;
+  }
+
+}
+
+
