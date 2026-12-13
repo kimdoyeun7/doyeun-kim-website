@@ -117,6 +117,8 @@
   {
     "id": "entanglement",
     "title": "Entanglement",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -127,6 +129,8 @@
   {
     "id": "bloom",
     "title": "Bloom",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -137,6 +141,8 @@
   {
     "id": "topography",
     "title": "Topography",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -147,6 +153,8 @@
   {
     "id": "tangle",
     "title": "Tangle",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -157,6 +165,8 @@
   {
     "id": "interference",
     "title": "Interference",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
