@@ -2331,5 +2331,24 @@ body[data-page="work-detail"]
   }
 
 }
+/* DRAWING DETAIL — Final caption positioning */
 
+body[data-page="work-detail"]
+#work-detail[data-work-type="paper"]
+.detail-information {
+  width: min(100%, 360px);
+  margin-top: 0;
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+
+  body[data-page="work-detail"]
+  #work-detail[data-work-type="paper"]
+  .detail-information {
+    width: 80%;
+    margin-top: 0;
+  }
+
+}
 
