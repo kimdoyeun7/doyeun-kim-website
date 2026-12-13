@@ -2095,4 +2095,94 @@ body[data-page="work-detail"]
 
 }
 
+/* ============================================================
+   DRAWINGS & STUDIES — Dedicated archive layout
+   ============================================================ */
+
+/* Desktop — three-column drawing archive */
+
+@media (min-width: 1001px) {
+
+  body[data-page="works"]
+  #works-grid.is-grid-view[data-active-type="paper"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    column-gap: clamp(28px, 4vw, 65px);
+    row-gap: 65px;
+  }
+
+}
+
+
+/* Drawings — image frame */
+
+body[data-page="works"]
+#works-grid.is-grid-view[data-active-type="paper"]
+.art-frame {
+  height: clamp(260px, 31vw, 430px) !important;
+}
+
+
+/* Drawings — caption alignment */
+
+body[data-page="works"]
+#works-grid.is-grid-view[data-active-type="paper"]
+.work-caption {
+  width: 80%;
+  margin: 8px auto 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* Drawings — individual artwork in List view */
+
+body[data-page="works"]
+#works-grid:not(.is-grid-view)
+.work-card[data-work-type="paper"]
+.work-link {
+  max-width: 760px;
+}
+
+
+/* Tablet */
+
+@media (min-width: 701px) and (max-width: 1000px) {
+
+  body[data-page="works"]
+  #works-grid.is-grid-view[data-active-type="paper"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 30px;
+    row-gap: 55px;
+  }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  body[data-page="works"]
+  #works-grid.is-grid-view[data-active-type="paper"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 16px;
+    row-gap: 35px;
+  }
+
+  body[data-page="works"]
+  #works-grid.is-grid-view[data-active-type="paper"]
+  .art-frame {
+    height: clamp(155px, 54vw, 310px) !important;
+  }
+
+  body[data-page="works"]
+  #works-grid.is-grid-view[data-active-type="paper"]
+  .work-caption {
+    width: 85%;
+    margin: 6px auto 0;
+    font-size: 10px;
+  }
+
+}
+
 

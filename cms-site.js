@@ -126,7 +126,50 @@ const years = [...new Set(
 
 /* Combine artwork type and year */
 
+/* Update available years by artwork type */
+
+function updateAvailableYears() {
+
+  const filteredWorks = works.filter(w => {
+
+    const type = w.work_type === 'paper'
+      ? 'paper'
+      : 'painting';
+
+    return selectedType === 'all' ||
+           type === selectedType;
+
+  });
+
+  const availableYears = new Set(
+    filteredWorks
+      .map(w => String(w.year ?? '').trim())
+      .filter(Boolean)
+  );
+
+  if (
+    selectedYear !== 'All' &&
+    !availableYears.has(selectedYear)
+  ) {
+    selectedYear = 'All';
+  }
+
+  yearFilter.querySelectorAll('button').forEach(button => {
+
+    button.hidden =
+      button.dataset.year !== 'All' &&
+      !availableYears.has(button.dataset.year);
+
+  });
+
+}
+
 function applyFilters() {
+
+  grid.dataset.activeType = selectedType;
+
+  updateAvailableYears();
+
   grid.querySelectorAll('.work-card').forEach(card => {
 
     const matchesType =
