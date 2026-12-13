@@ -118,7 +118,7 @@ typeFilter.setAttribute('aria-label', 'Filter artworks by type');
 const workTypes = [
   { value: 'all', label: 'All' },
   { value: 'painting', label: 'Paintings' },
-  { value: 'paper', label: 'Drawings & Studies' }
+  { value: 'paper', label: 'Drawings' }
 ];
 
 /* Year filter */
@@ -455,7 +455,7 @@ if (savedWork) {
       item.work_type === 'paper' ? 'paper' : 'painting';
 
       const categoryLabel = item.work_type === 'paper'
-      ? 'Drawings & Studies'
+      ? 'Drawings'
       : 'Painting';
      
 const requestedReturn = new URLSearchParams(
