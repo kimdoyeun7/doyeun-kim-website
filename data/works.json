@@ -349,5 +349,26 @@
     "size": "29.7 × 21 cm",
     "image": "images/드로잉3(그림자).jpg",
     "home_position": "archive"
+  },
+  {
+    "id": "image-studies-2026",
+    "title": "Image Studies",
+    "work_type": "paper",
+    "presentation": "series",
+    "year": 2026,
+    "year_display": "2026",
+    "material": "Inkjet print and collage on various paper supports",
+    "size": "Various dimensions",
+    "image": "images/1.jpg",
+    "series_images": [
+      "images/2.jpg",
+      "images/3.jpg",
+      "images/4.jpg",
+      "images/5.jpg",
+      "images/6.jpg",
+      "images/7.jpg",
+      "images/8.jpg"
+    ],
+    "home_position": "archive"
   }
 ]
