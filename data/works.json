@@ -78,6 +78,8 @@
   {
     "id": "continuum",
     "title": "Continuum",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -91,6 +93,8 @@
   {
     "id": "directions",
     "title": "Directions after Erasure",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -101,6 +105,8 @@
   {
     "id": "relay",
     "title": "Relay",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
