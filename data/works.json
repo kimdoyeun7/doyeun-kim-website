@@ -38,6 +38,8 @@
   {
     "id": "where",
     "title": "어디서 왔지? (Where Did It Come From?)",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -48,6 +50,8 @@
   {
     "id": "flow",
     "title": "흐르고 자라는 것 (Flow, Then Growth)",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -62,6 +66,8 @@
   {
     "id": "before",
     "title": "Before the Image Breaks",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2025-2026",
     "material": "Mixed media on linen (segmented image transfer, acrylic)",
