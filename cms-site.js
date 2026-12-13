@@ -351,6 +351,9 @@ article.dataset.presentation = w.presentation === 'series' ? 'series' : 'single'
       if(i<0){return message(target,'해당 작품을 찾을 수 없습니다. Works에서 다시 선택해 주세요.');}
       const item=list[i];document.title=`${item.title} — DOYEUN KIM`;
       clear(target);
+      target.dataset.workType =
+      item.work_type === 'paper' ? 'paper' : 'painting';
+
       const categoryLabel = item.work_type === 'paper'
       ? 'Drawings & Studies'
       : 'Painting';
