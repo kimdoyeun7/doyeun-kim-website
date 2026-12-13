@@ -112,7 +112,7 @@ typeFilter.setAttribute('aria-label', 'Filter artworks by type');
 const workTypes = [
   { value: 'all', label: 'All' },
   { value: 'painting', label: 'Paintings' },
-  { value: 'paper', label: 'Works on Paper' }
+  { value: 'paper', label: 'Drawings & Studies' }
 ];
 
 /* Year filter */
@@ -309,7 +309,7 @@ article.dataset.presentation = w.presentation === 'series' ? 'series' : 'single'
       const item=list[i];document.title=`${item.title} — DOYEUN KIM`;
       clear(target);
       const categoryLabel = item.work_type === 'paper'
-      ? 'Works on Paper'
+      ? 'Drawings & Studies'
       : 'Painting';
       target.appendChild(
         backline(

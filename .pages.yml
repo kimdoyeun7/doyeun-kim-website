@@ -31,7 +31,7 @@ content:
             - name: painting
               label: "Paintings / 회화"
             - name: paper
-              label: "Works on Paper / 종이 작업"
+              label: "Drawings & Studies / 드로잉 및 연구 작업"
 
       - name: presentation
         label: "작품 등록 방식"
