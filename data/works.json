@@ -315,19 +315,39 @@
     "home_position": "archive"
   },
   {
-    "id": "drawings-2026",
-    "title": "Drawings",
+    "id": "drawing-2026-001",
+    "title": "Drawings 1",
     "work_type": "paper",
-    "presentation": "series",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Acrylic on paper",
-    "size": "29.7 × 21 cm (each)",
+    "size": "29.7 × 21 cm",
+    "image": "images/드로잉1(배경O).jpg",
+    "home_position": "archive"
+  },
+  {
+    "id": "drawing-2026-002",
+    "title": "Drawing 2",
+    "work_type": "paper",
+    "presentation": "single",
+    "year": 2026,
+    "year_display": "2026",
+    "material": "Acrylic on paper",
+    "size": "29.7 × 21 cm",
     "image": "images/드로잉2(배경O).jpg",
-    "series_images": [
-      "images/드로잉1(배경O).jpg",
-      "images/드로잉3(그림자).jpg"
-    ],
+    "home_position": "archive"
+  },
+  {
+    "id": "drawing-2026-003",
+    "title": "Drawing 3",
+    "work_type": "paper",
+    "presentation": "single",
+    "year": 2026,
+    "year_display": "2026",
+    "material": "Acrylic on paper",
+    "size": "29.7 × 21 cm",
+    "image": "images/드로잉3(그림자).jpg",
     "home_position": "archive"
   }
 ]
