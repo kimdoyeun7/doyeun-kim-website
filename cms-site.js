@@ -98,6 +98,25 @@
 
 /* Works — year filter */
 
+
+/* Works — artwork type and year filters */
+
+let selectedType = 'all';
+let selectedYear = 'All';
+
+/* Artwork type filter */
+
+const typeFilter = make('nav', 'works-type-filter');
+typeFilter.setAttribute('aria-label', 'Filter artworks by type');
+
+const workTypes = [
+  { value: 'all', label: 'All' },
+  { value: 'painting', label: 'Paintings' },
+  { value: 'paper', label: 'Works on Paper' }
+];
+
+/* Year filter */
+
 const yearFilter = make('nav', 'works-year-filter');
 yearFilter.setAttribute('aria-label', 'Filter artworks by year');
 
@@ -105,27 +124,68 @@ const years = [...new Set(
   works.map(w => String(w.year ?? '').trim()).filter(Boolean)
 )].sort((a, b) => Number(b) - Number(a));
 
-function chooseYear(selected) {
+/* Combine artwork type and year */
+
+function applyFilters() {
   grid.querySelectorAll('.work-card').forEach(card => {
-    card.hidden = selected !== 'All' &&
-                  card.dataset.year !== selected;
+
+    const matchesType =
+      selectedType === 'all' ||
+      card.dataset.workType === selectedType;
+
+    const matchesYear =
+      selectedYear === 'All' ||
+      card.dataset.year === selectedYear;
+
+    card.hidden = !(matchesType && matchesYear);
   });
 
-  yearFilter.querySelectorAll('button').forEach(btn => {
-    btn.setAttribute(
+  typeFilter.querySelectorAll('button').forEach(button => {
+    button.setAttribute(
       'aria-pressed',
-      String(btn.dataset.year === selected)
+      String(button.dataset.workType === selectedType)
+    );
+  });
+
+  yearFilter.querySelectorAll('button').forEach(button => {
+    button.setAttribute(
+      'aria-pressed',
+      String(button.dataset.year === selectedYear)
     );
   });
 }
+
+/* Create artwork type buttons */
+
+workTypes.forEach(item => {
+  const button = make('button', 'works-type-button', item.label);
+  button.type = 'button';
+  button.dataset.workType = item.value;
+
+  button.addEventListener('click', () => {
+    selectedType = item.value;
+    applyFilters();
+  });
+
+  typeFilter.appendChild(button);
+});
+
+/* Create year buttons */
 
 ['All', ...years].forEach(year => {
   const button = make('button', 'works-year-button', year);
   button.type = 'button';
   button.dataset.year = year;
-  button.addEventListener('click', () => chooseYear(year));
+
+  button.addEventListener('click', () => {
+    selectedYear = year;
+    applyFilters();
+  });
+
   yearFilter.appendChild(button);
 });
+
+
 
 
 /* Works — List / Grid view switch */
@@ -156,25 +216,34 @@ function setView(view) {
   viewSwitch.appendChild(button);
 });
 
+
 const heading = $('.works-heading');
 
 if (heading) {
+
   heading.querySelector('.works-controls')?.remove();
   heading.querySelector('.works-year-filter')?.remove();
+  heading.querySelector('.works-type-filter')?.remove();
 
   const controls = make('div', 'works-controls');
+
   controls.append(yearFilter, viewSwitch);
+
+  heading.appendChild(typeFilter);
   heading.appendChild(controls);
+
 }
 
-setView('grid');
-chooseYear('All');
 
+setView('grid');
 
       works.forEach((w,index)=>{
         const article=make('article','work-card');
 
 article.dataset.year = String(w.year ?? '').trim();
+
+article.dataset.workType = w.work_type === 'paper' ? 'paper' : 'painting';
+article.dataset.presentation = w.presentation === 'series' ? 'series' : 'single';
 
         const a=make('a','work-link'); a.href=link('artwork',w);a.setAttribute('aria-label',`${w.title} — open artwork page`);
        attach(
@@ -189,6 +258,7 @@ article.dataset.year = String(w.year ?? '').trim();
       );
        attach(article,a);grid.appendChild(article);
       });
+      applyFilters();
     }catch(e){message(grid,loadError(e));}
   }
   async function exhibitionsIndex(){
@@ -238,7 +308,17 @@ article.dataset.year = String(w.year ?? '').trim();
       if(i<0){return message(target,'해당 작품을 찾을 수 없습니다. Works에서 다시 선택해 주세요.');}
       const item=list[i];document.title=`${item.title} — DOYEUN KIM`;
       clear(target);
-      target.appendChild(backline('works.html','← All Works',`${item.year} / Painting`));
+      const categoryLabel = item.work_type === 'paper'
+      ? 'Works on Paper'
+      : 'Painting';
+      target.appendChild(
+        backline(
+          'works.html',
+          '← All Works',
+          `${item.year} / ${categoryLabel}`
+        )
+      );
+
       const fig=make('figure','detail-main-image');
       fig.appendChild(frame(item.image,`${item.title} by Doyeun Kim`,'detail-art-frame',true));target.appendChild(fig);
       const info=make('section','detail-information');info.setAttribute('aria-label','Artwork information');
@@ -247,6 +327,15 @@ article.dataset.year = String(w.year ?? '').trim();
       [item.material,item.size,item.year].filter(Boolean).forEach(t=>facts.appendChild(make('p','',t)));
       if(item.description) facts.appendChild(make('p','cms-description',item.description));
       attach(info,h,facts);target.appendChild(info);
+      /* Series artwork gallery */
+      if (item.presentation === 'series') {
+        imageGallery(
+          target,
+          'Series',
+          galleryItems(item.series_images),
+          `${item.title} — work`
+        );
+      }
       imageGallery(target,'Details',galleryItems(item.detail_images),`${item.title} — detail view`);
       imageGallery(target,'Process',galleryItems(item.process_images),`${item.title} — process photograph`);
       bottomNav(target,list,i,'artwork','Works');
