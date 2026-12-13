@@ -259,6 +259,8 @@
   {
     "id": "accidental",
     "title": "Accidental Layer",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2025,
     "year_display": "2025",
     "material": "Mixed media on linen (segmented image transfer, acrylic)",
@@ -273,6 +275,8 @@
   {
     "id": "slice",
     "title": "Slice",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2025,
     "year_display": "2025",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -283,6 +287,8 @@
   {
     "id": "turning",
     "title": "Turning Point",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2025,
     "year_display": "2025",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -293,6 +299,8 @@
   {
     "id": "cut",
     "title": "Cut Across",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2025,
     "year_display": "2025",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -303,6 +311,8 @@
   {
     "id": "faded",
     "title": "Faded Form",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2025,
     "year_display": "2025",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -313,6 +323,8 @@
   {
     "id": "split",
     "title": "Split",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2025,
     "year_display": "2025",
     "material": " Mixed media on canvas (segmented image transfer, acrylic)",
@@ -323,6 +335,8 @@
   {
     "id": "traces",
     "title": "Traces and Cracks",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2025,
     "year_display": "2025",
     "material": "Mixed media on unstretched canvas (segmented image transfer, acrylic)",
@@ -337,6 +351,8 @@
   {
     "id": "change",
     "title": "Change",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2025,
     "year_display": "2025",
     "material": "Mixed media on linen (segmented image transfer, acrylic)",
