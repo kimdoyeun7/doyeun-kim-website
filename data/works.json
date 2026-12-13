@@ -177,6 +177,8 @@
   {
     "id": "sediment",
     "title": "Sediment",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (segmented image transfer, acrylic)",
@@ -187,6 +189,8 @@
   {
     "id": "patch",
     "title": "Patch",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on unstretched canvas (segmented image transfer, acrylic",
@@ -197,6 +201,8 @@
   {
     "id": "junction",
     "title": "Junction",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Acrylic on Jangji mounted on panel",
@@ -210,6 +216,8 @@
   {
     "id": "offset",
     "title": "Offset",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Acrylic on Jangji mounted on canvas",
@@ -220,6 +228,8 @@
   {
     "id": "uncover",
     "title": "Uncover",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (jangji, acrylic, beeswax)",
@@ -233,7 +243,9 @@
   },
   {
     "id": "place",
-    "title": "그 사이의 어떤 장소 (A Place Between)",
+    "title": "그 사이 어떤 장소 (A Place Between)",
+    "work_type": "painting",
+    "presentation": "single",
     "year": 2026,
     "year_display": "2026",
     "material": "Mixed media on canvas (jangji, acrylic, beeswax)",
