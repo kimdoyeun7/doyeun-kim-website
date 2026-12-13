@@ -1964,13 +1964,13 @@ body[data-page="works"] #works-grid:not(.is-grid-view)
 /* Series detail — representative artwork */
 
 body[data-page="work-detail"]
-#work-detail[data-presentation="series"]
+#work-detail[data-work-type="paper"][data-presentation="series"]
 .detail-main-image {
   max-width: 760px;
 }
 
 body[data-page="work-detail"]
-#work-detail[data-presentation="series"]
+#work-detail[data-work-type="paper"][data-presentation="series"]
 .detail-art-frame img {
   max-height: 65svh;
 }
