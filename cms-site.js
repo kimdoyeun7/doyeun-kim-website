@@ -101,8 +101,14 @@
 
 /* Works — artwork type and year filters */
 
-let selectedType = 'all';
-let selectedYear = 'All';
+const savedFilters = new URLSearchParams(window.location.search);
+
+let selectedType = savedFilters.get('type') || 'all';
+let selectedYear = savedFilters.get('year') || 'All';
+
+const savedView = savedFilters.get('view') === 'list'
+  ? 'list'
+  : 'grid';
 
 /* Artwork type filter */
 
@@ -278,7 +284,7 @@ if (heading) {
 }
 
 
-setView('grid');
+setView(savedView);
 
       works.forEach((w,index)=>{
         const article=make('article','work-card');
@@ -287,8 +293,48 @@ article.dataset.year = String(w.year ?? '').trim();
 
 article.dataset.workType = w.work_type === 'paper' ? 'paper' : 'painting';
 article.dataset.presentation = w.presentation === 'series' ? 'series' : 'single';
+article.dataset.workId = w.id;
 
         const a=make('a','work-link'); a.href=link('artwork',w);a.setAttribute('aria-label',`${w.title} — open artwork page`);
+
+/* Preserve the current Works browsing state */
+
+a.addEventListener('click', () => {
+
+  const params = new URLSearchParams();
+
+  params.set('type', selectedType);
+  params.set('year', selectedYear);
+
+  params.set(
+    'view',
+    grid.classList.contains('is-grid-view') ? 'grid' : 'list'
+  );
+
+  params.set('work', w.id);
+
+  params.set(
+    'offset',
+    String(Math.round(article.getBoundingClientRect().top))
+  );
+
+  const returnUrl = 'works.html?' + params.toString();
+
+  const detailUrl = new URL(
+    link('artwork', w),
+    window.location.href
+  );
+
+  detailUrl.searchParams.set('return', returnUrl);
+
+  a.href = detailUrl.href;
+
+  if (window.history.replaceState) {
+    window.history.replaceState(null, '', returnUrl);
+  }
+
+});
+
        attach(
         a,
         frame(
@@ -302,6 +348,60 @@ article.dataset.presentation = w.presentation === 'series' ? 'series' : 'single'
        attach(article,a);grid.appendChild(article);
       });
       applyFilters();
+
+/* Restore the previous artwork position */
+
+const savedWork = savedFilters.get('work');
+const savedOffset = Number(savedFilters.get('offset') || 0);
+
+if (savedWork) {
+
+  const visibleCards = Array.from(
+    grid.querySelectorAll('.work-card:not([hidden])')
+  );
+
+  const targetIndex = visibleCards.findIndex(
+    card => card.dataset.workId === savedWork
+  );
+
+  if (targetIndex >= 0) {
+
+    const previousCard = visibleCards[targetIndex];
+
+    const images = visibleCards
+      .slice(0, targetIndex + 1)
+      .flatMap(card => Array.from(card.querySelectorAll('img')));
+
+    images.forEach(img => {
+      img.loading = 'eager';
+    });
+
+    const restorePosition = () => {
+
+      const top =
+        window.scrollY +
+        previousCard.getBoundingClientRect().top -
+        savedOffset;
+
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: 'instant'
+      });
+
+    };
+
+    requestAnimationFrame(restorePosition);
+
+    Promise.allSettled(
+      images.map(img => img.decode())
+    ).then(() => {
+      requestAnimationFrame(restorePosition);
+    });
+
+  }
+
+}
+
     }catch(e){message(grid,loadError(e));}
   }
   async function exhibitionsIndex(){
@@ -357,13 +457,24 @@ article.dataset.presentation = w.presentation === 'series' ? 'series' : 'single'
       const categoryLabel = item.work_type === 'paper'
       ? 'Drawings & Studies'
       : 'Painting';
-      target.appendChild(
-        backline(
-          'works.html',
-          '← All Works',
-          `${item.year} / ${categoryLabel}`
-        )
-      );
+     
+const requestedReturn = new URLSearchParams(
+  window.location.search
+).get('return');
+
+const returnUrl =
+  requestedReturn && requestedReturn.startsWith('works.html?')
+    ? requestedReturn
+    : 'works.html';
+
+target.appendChild(
+  backline(
+    returnUrl,
+    '← Back to Works',
+    `${item.year} / ${categoryLabel}`
+  )
+);
+
 
       const fig=make('figure','detail-main-image');
       fig.appendChild(frame(item.image,`${item.title} by Doyeun Kim`,'detail-art-frame',true));target.appendChild(fig);
@@ -391,6 +502,30 @@ article.dataset.presentation = w.presentation === 'series' ? 'series' : 'single'
       imageGallery(target,'Details',galleryItems(item.detail_images),`${item.title} — detail view`);
       imageGallery(target,'Process',galleryItems(item.process_images),`${item.title} — process photograph`);
       bottomNav(target,list,i,'artwork','Works');
+
+/* Preserve the Works return state across artwork pages */
+
+target.querySelectorAll('.cms-detail-nav a').forEach(anchor => {
+
+  const url = new URL(anchor.href, window.location.href);
+
+  if (url.pathname.endsWith('/works.html')) {
+
+    anchor.href = returnUrl;
+    anchor.textContent = 'Back to Works';
+
+  } else if (
+    url.pathname.endsWith('/artwork.html') &&
+    returnUrl !== 'works.html'
+  ) {
+
+    url.searchParams.set('return', returnUrl);
+    anchor.href = url.href;
+
+  }
+
+});
+
     }catch(e){message(target,loadError(e));}
   }
   async function exhibitionDetail(){
