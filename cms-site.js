@@ -484,20 +484,202 @@ target.appendChild(
       [item.material,item.size,item.year].filter(Boolean).forEach(t=>facts.appendChild(make('p','',t)));
       if(item.description) facts.appendChild(make('p','cms-description',item.description));
       attach(info,h,facts);target.appendChild(info);
-      /* Series artwork gallery */
-      if (item.presentation === 'series') {
-        target.dataset.presentation = 'series';
-        const seriesPhotos = galleryItems(item.series_images);
-        if (seriesPhotos.length) {
-          imageGallery(
-            target,
-            'Series',
-            seriesPhotos,
-            `${item.title} — work`
+
+/* Series artwork gallery */
+
+if (item.presentation === 'series') {
+
+  target.dataset.presentation = 'series';
+
+  const seriesPhotos = galleryItems(item.series_images);
+
+  if (item.work_type === 'paper') {
+
+    const photos = [...new Set([
+      imgUrl(item.image),
+      ...seriesPhotos
+    ].filter(Boolean))];
+
+    if (photos.length) {
+
+      fig.classList.add('series-carousel');
+
+      clear(fig);
+
+      const stage = make('div', 'series-stage');
+
+      const mainImage = make('img', 'series-main-image');
+      mainImage.loading = 'eager';
+
+      const prev = make('button', 'series-arrow series-prev', '‹');
+      const next = make('button', 'series-arrow series-next', '›');
+
+      prev.type = 'button';
+      next.type = 'button';
+
+      prev.setAttribute('aria-label', 'Previous image');
+      next.setAttribute('aria-label', 'Next image');
+
+      const counter = make('div', 'series-counter');
+
+      counter.setAttribute('aria-live', 'polite');
+
+      const thumbnails = make('div', 'series-thumbnails');
+
+      thumbnails.setAttribute('role', 'group');
+      thumbnails.setAttribute('aria-label', 'Select artwork image');
+
+      let current = 0;
+
+      function showImage(index, scrollThumbnail = true) {
+
+        current = (index + photos.length) % photos.length;
+
+        mainImage.src = photos[current];
+
+        mainImage.alt =
+          `${item.title} — image ${current + 1}`;
+
+        counter.textContent =
+          `${String(current + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
+
+        Array.from(thumbnails.children).forEach((button, n) => {
+
+          button.classList.toggle('is-active', n === current);
+
+          button.setAttribute(
+            'aria-pressed',
+            String(n === current)
           );
-          target.lastElementChild.classList.add('cms-series-gallery');
+
+        });
+
+        const selected = thumbnails.children[current];
+
+        if (selected && scrollThumbnail) {
+
+          thumbnails.scrollTo({
+            left: selected.offsetLeft -
+              thumbnails.offsetLeft -
+              (thumbnails.clientWidth - selected.clientWidth) / 2,
+            behavior: 'smooth'
+          });
+
         }
+
       }
+
+      photos.forEach((src, index) => {
+
+        const button = make('button', 'series-thumbnail');
+
+        button.type = 'button';
+
+        button.setAttribute(
+          'aria-label',
+          `View image ${index + 1}`
+        );
+
+        const thumb = make('img');
+
+        thumb.src = src;
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+
+        button.appendChild(thumb);
+
+        button.addEventListener('click', () => {
+          showImage(index);
+        });
+
+        thumbnails.appendChild(button);
+
+      });
+
+      prev.addEventListener('click', () => {
+        showImage(current - 1);
+      });
+
+      next.addEventListener('click', () => {
+        showImage(current + 1);
+      });
+
+      /* Keyboard navigation */
+
+      fig.tabIndex = 0;
+
+      fig.addEventListener('keydown', event => {
+
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showImage(current - 1);
+        }
+
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showImage(current + 1);
+        }
+
+      });
+
+      /* Mobile swipe */
+
+      let startX = 0;
+      let startY = 0;
+
+      stage.addEventListener('touchstart', event => {
+
+        startX = event.changedTouches[0].clientX;
+        startY = event.changedTouches[0].clientY;
+
+      }, { passive: true });
+
+      stage.addEventListener('touchend', event => {
+
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+
+        if (Math.abs(dx) > 45 &&
+            Math.abs(dx) > Math.abs(dy) * 1.3) {
+
+          showImage(current + (dx < 0 ? 1 : -1));
+
+        }
+
+      }, { passive: true });
+
+      attach(stage, mainImage, prev, next);
+
+      attach(fig, stage, counter, thumbnails);
+
+      if (photos.length === 1) {
+
+        prev.hidden = true;
+        next.hidden = true;
+        counter.hidden = true;
+        thumbnails.hidden = true;
+
+      }
+
+      showImage(0, false);
+
+    }
+
+  } else if (seriesPhotos.length) {
+
+    imageGallery(
+      target,
+      'Series',
+      seriesPhotos,
+      `${item.title} — work`
+    );
+
+    target.lastElementChild.classList.add('cms-series-gallery');
+
+  }
+
+}
+
 
       imageGallery(target,'Details',galleryItems(item.detail_images),`${item.title} — detail view`);
       imageGallery(target,'Process',galleryItems(item.process_images),`${item.title} — process photograph`);
