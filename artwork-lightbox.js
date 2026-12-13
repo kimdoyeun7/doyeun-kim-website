@@ -3,7 +3,8 @@
   const root = document.getElementById('work-detail');
   if (!root) return;
 
-  const imageSelector = '.detail-main-image img, .cms-gallery-list img';
+  const imageSelector =
+  '.detail-main-image img:not(.series-thumbnail img), .cms-gallery-list img';
   const dialog = document.createElement('dialog');
   dialog.className = 'artwork-lightbox';
   dialog.setAttribute('aria-label', 'Artwork image viewer');
@@ -47,19 +48,53 @@
     nextButton.hidden = images.length < 2;
   }
 
-  function open(image) {
-    images = Array.from(root.querySelectorAll(imageSelector))
-      .filter((img) => img.isConnected && img.getAttribute('src'));
-    const index = images.indexOf(image);
-    if (index === -1 || !image.complete || !image.naturalWidth) return;
+function open(image) {
 
-    opener = image;
-    show(index);
-    previousOverflow = document.body.style.overflow;
-    dialog.showModal();
-    document.body.style.overflow = 'hidden';
-    closeButton.focus();
+  if (!image.complete || !image.naturalWidth) return;
+
+  let index;
+
+  if (image.classList.contains('series-main-image')) {
+
+    const thumbnails = Array.from(
+      root.querySelectorAll('.series-thumbnail img')
+    );
+
+    images = thumbnails.map((thumb, n) => ({
+      src: thumb.src,
+      alt: `Artwork image ${n + 1}`
+    }));
+
+    index = thumbnails.findIndex(
+      thumb => thumb.parentElement.classList.contains('is-active')
+    );
+
+    if (index < 0) index = 0;
+
+  } else {
+
+    images = Array.from(root.querySelectorAll(imageSelector))
+      .filter(img => img.isConnected && img.getAttribute('src'));
+
+    index = images.indexOf(image);
+
   }
+
+  if (index === -1 || !images.length) return;
+
+  opener = image;
+  show(index);
+
+  previousOverflow = document.body.style.overflow;
+
+  dialog.showModal();
+
+  document.body.style.overflow = 'hidden';
+
+  closeButton.focus();
+
+}
+
 
   function enhanceImages() {
     root.querySelectorAll(imageSelector).forEach((image) => {
@@ -117,9 +152,27 @@
     touchStartX = null;
   }, { passive: true });
 
-  dialog.addEventListener('close', () => {
-    document.body.style.overflow = previousOverflow;
-    largeImage.removeAttribute('src');
-    if (opener?.isConnected) opener.focus({ preventScroll: true });
-  });
-})();
+
+dialog.addEventListener('close', () => {
+
+  document.body.style.overflow = previousOverflow;
+
+  largeImage.removeAttribute('src');
+
+  if (opener?.classList.contains('series-main-image')) {
+
+    const thumbnails = root.querySelectorAll(
+      '.series-thumbnail'
+    );
+
+    if (thumbnails[current]) {
+      thumbnails[current].click();
+    }
+
+  }
+
+  if (opener?.isConnected) {
+    opener.focus({ preventScroll: true });
+  }
+
+});

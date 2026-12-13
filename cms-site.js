@@ -585,10 +585,13 @@ if (item.presentation === 'series') {
         thumb.src = src;
         thumb.alt = '';
         thumb.loading = 'lazy';
+        thumb.style.pointerEvents = 'none';
 
         button.appendChild(thumb);
-
-        button.addEventListener('click', () => {
+        
+        button.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
           showImage(index);
         });
 
