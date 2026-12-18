@@ -115,6 +115,18 @@
     "home_position": "archive"
   },
   {
+    "id": "interlock",
+    "title": "Interlock",
+    "work_type": "painting",
+    "presentation": "single",
+    "year": 2026,
+    "year_display": "2026",
+    "material": "Mixed media on canvas (segmented image transfer, acrylic)",
+    "size": "45.5 x 53.0 cm",
+    "image": "images/Interlock(그림자) 복사.jpg",
+    "home_position": "archive"
+  },
+  {
     "id": "entanglement",
     "title": "Entanglement",
     "work_type": "painting",
